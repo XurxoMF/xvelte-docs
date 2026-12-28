@@ -13,7 +13,7 @@
 	<meta name="description" content={m.home_description()} />
 </svelte:head>
 
-<section class="docs-hero relative overflow-hidden rounded-xl border bg-card px-6 py-13 sm:px-10 sm:py-18">
+<section class="relative overflow-hidden rounded-xl border bg-card px-6 py-13 sm:px-10 sm:py-18">
 	<Typography.H1 class="relative max-w-2xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">
 		{m.site_title()}
 	</Typography.H1>

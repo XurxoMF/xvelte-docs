@@ -13,7 +13,7 @@
 	<meta name="description" content={m.product_tauri_description()} />
 </svelte:head>
 
-<section class="docs-hero rounded-xl border bg-card px-6 py-10 sm:px-10 sm:py-14">
+<section class="rounded-xl border bg-card px-6 py-10 sm:px-10 sm:py-14">
 	<div class="mb-4 grid size-11 place-items-center rounded-lg border border-primary/15 bg-primary/10 text-primary">
 		<ProductIcon class="size-6" aria-hidden="true" />
 	</div>
