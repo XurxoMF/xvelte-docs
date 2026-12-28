@@ -9,6 +9,7 @@
   import * as ColorPicker from "@xurxomf/xvelte/components/color-picker";
   import * as DropdownMenu from "@xurxomf/xvelte/components/dropdown-menu";
   import * as Input from "@xurxomf/xvelte/components/input";
+  import * as ScrollArea from "@xurxomf/xvelte/components/scroll-area";
   import * as Select from "@xurxomf/xvelte/components/select";
   import * as Sheet from "@xurxomf/xvelte/components/sheet";
   import * as Sidebar from "@xurxomf/xvelte/components/sidebar";
@@ -42,7 +43,6 @@
   >;
   const locale = $derived(getLocale());
   const theme = new ThemeManager({
-    messages: m,
     presets: [...themePresets],
   });
 
@@ -83,7 +83,7 @@
       <Sidebar.Inset>
         <a
           href="#main-content"
-          class="sr-only z-50 rounded-md bg-primary px-4 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:start-4 focus:top-4"
+          class="sr-only z-50 rounded-md bg-primary px-4 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:inset-s-4 focus:top-4"
         >
           {m.skip_to_content()}
         </a>
@@ -166,162 +166,180 @@
                   <Sheet.Description>{m.theme_description()}</Sheet.Description>
                 </Sheet.Header>
 
-                <div class="min-h-0 flex-1 space-y-6 overflow-y-auto px-4 pb-4">
-                  <section class="space-y-2" aria-labelledby="theme-mode">
-                    <h3 id="theme-mode" class="text-sm font-medium">{m.theme_mode()}</h3>
-                    <ToggleGroup.Root
-                      type="single"
-                      variant="outline"
-                      size="sm"
-                      value={theme.mode}
-                      onValueChange={(value) => {
-                        const next = modes.find(({ id }) => id === value);
-                        if (next) theme.setMode(next.id);
-                      }}
-                      role="radiogroup"
-                      aria-labelledby="theme-mode"
-                    >
-                      {#each modes as { id, label, icon: Icon } (id)}
-                        <ToggleGroup.Item value={id} title={label()}>
-                          <Icon aria-hidden="true" />
-                          <span class="sr-only sm:not-sr-only">{label()}</span>
-                        </ToggleGroup.Item>
-                      {/each}
-                    </ToggleGroup.Root>
-                  </section>
+                <ScrollArea.Root type="auto">
+                  <ScrollArea.Viewport>
+                    <div class="space-y-6 px-4 pb-4">
+                      <section class="space-y-2" aria-labelledby="theme-mode">
+                        <h3 id="theme-mode" class="text-sm font-medium">{m.theme_mode()}</h3>
+                        <ToggleGroup.Root
+                          type="single"
+                          variant="outline"
+                          size="sm"
+                          value={theme.mode}
+                          onValueChange={(value) => {
+                            const next = modes.find(({ id }) => id === value);
+                            if (next) theme.setMode(next.id);
+                          }}
+                          role="radiogroup"
+                          aria-labelledby="theme-mode"
+                        >
+                          {#each modes as { id, label, icon: Icon } (id)}
+                            <ToggleGroup.Item value={id} title={label()}>
+                              <Icon aria-hidden="true" />
+                              <span class="sr-only sm:not-sr-only">{label()}</span>
+                            </ToggleGroup.Item>
+                          {/each}
+                        </ToggleGroup.Root>
+                      </section>
 
-                  <section class="space-y-2" aria-labelledby="theme-palette">
-                    <h3 id="theme-palette" class="text-sm font-medium">{m.theme_preset()}</h3>
-                    <Select.Root
-                      type="single"
-                      items={themeOptions}
-                      bind:value={() => theme.current, (value) => theme.setTheme(value)}
-                    >
-                      <Select.Trigger aria-labelledby="theme-palette">
-                        {themeOptions.find(({ value }) => value === theme.current)?.label}
-                      </Select.Trigger>
-                      <Select.Content>
-                        {#each themeOptions as option (option.value)}
-                          <Select.Item value={option.value} label={option.label}>
+                      <section class="space-y-2" aria-labelledby="theme-palette">
+                        <h3 id="theme-palette" class="text-sm font-medium">{m.theme_preset()}</h3>
+                        <Select.Root
+                          type="single"
+                          items={themeOptions}
+                          bind:value={() => theme.current, (value) => theme.setTheme(value)}
+                        >
+                          <Select.Trigger aria-labelledby="theme-palette">
                             <span
                               class="size-3 rounded-full border bg-primary"
-                              style:background-color={option.color}
+                              style:background-color={themeOptions.find(
+                                ({ value }) => value === theme.current,
+                              )?.color}
                               aria-hidden="true"
                             ></span>
-                            {option.label}
-                          </Select.Item>
-                        {/each}
-                      </Select.Content>
-                    </Select.Root>
-                  </section>
+                            {themeOptions.find(({ value }) => value === theme.current)?.label}
+                          </Select.Trigger>
+                          <Select.Content>
+                            {#each themeOptions as option (option.value)}
+                              <Select.Item value={option.value} label={option.label}>
+                                <span
+                                  class="size-3 rounded-full border bg-primary"
+                                  style:background-color={option.color}
+                                  aria-hidden="true"
+                                ></span>
+                                {option.label}
+                              </Select.Item>
+                            {/each}
+                          </Select.Content>
+                        </Select.Root>
+                      </section>
 
-                  {#if theme.current === "custom"}
-                    <section class="space-y-3 border-t pt-5" aria-labelledby="theme-color">
-                      <h3 id="theme-color" class="text-sm font-medium">{m.theme_color()}</h3>
-                      <Select.Root
-                        type="single"
-                        items={colorOptions}
-                        bind:value={
-                          () => token,
-                          (value) => {
-                            const selected = theme.tokens.find(({ token }) => token === value);
-                            if (selected) token = selected.token;
-                          }
-                        }
-                      >
-                        <Select.Trigger aria-labelledby="theme-color">
-                          {colorOptions.find(({ value }) => value === token)?.label}
-                        </Select.Trigger>
-                        <Select.Content>
-                          {#each colorOptions as option (option.value)}
-                            <Select.Item value={option.value} label={option.label}>
-                              {option.label}
-                            </Select.Item>
-                          {/each}
-                        </Select.Content>
-                      </Select.Root>
-                      <div class="overflow-x-auto">
-                        {#key token}
-                          <ColorPicker.Root
-                            allowOpacity
-                            defaultFormat="oklch"
-                            formats={["oklch"]}
-                            bind:value={() => currentColor, (value) => theme.setColor(token, value)}
+                      {#if theme.current === "custom"}
+                        <section class="space-y-3 border-t pt-5" aria-labelledby="theme-color">
+                          <h3 id="theme-color" class="text-sm font-medium">{m.theme_color()}</h3>
+                          <Select.Root
+                            type="single"
+                            items={colorOptions}
+                            bind:value={
+                              () => token,
+                              (value) => {
+                                const selected = theme.tokens.find(({ token }) => token === value);
+                                if (selected) token = selected.token;
+                              }
+                            }
                           >
-                            {#snippet children(color)}
-                              <ColorPicker.Gradient />
-                              <div class="flex items-center gap-2">
-                                <ColorPicker.Preview />
-                                <div class="grid flex-1 gap-2">
-                                  <ColorPicker.ColorSlider />
-                                  <ColorPicker.OpacitySlider />
-                                </div>
-                              </div>
-                              <div class="flex items-center gap-2">
-                                <Input.Root
-                                  aria-label={m.xvelte_misty_crane_value()}
-                                  bind:value={color.value}
-                                  onblur={() => color.commitValue()}
-                                />
-                                <Button.Root
-                                  variant="ghost"
-                                  size="icon-sm"
-                                  aria-label={m.theme_reset_color()}
-                                  title={m.theme_reset_color()}
-                                  onclick={() => theme.reset({ token, mode: theme.resolvedMode })}
+                            <Select.Trigger aria-labelledby="theme-color">
+                              {colorOptions.find(({ value }) => value === token)?.label}
+                            </Select.Trigger>
+                            <Select.Content>
+                              {#each colorOptions as option (option.value)}
+                                <Select.Item value={option.value} label={option.label}>
+                                  {option.label}
+                                </Select.Item>
+                              {/each}
+                            </Select.Content>
+                          </Select.Root>
+                          <ScrollArea.Root type="auto">
+                            <ScrollArea.Viewport>
+                              {#key token}
+                                <ColorPicker.Root
+                                  allowOpacity
+                                  defaultFormat="oklch"
+                                  formats={["oklch"]}
+                                  bind:value={
+                                    () => currentColor, (value) => theme.setColor(token, value)
+                                  }
                                 >
-                                  <ResetIcon aria-hidden="true" />
-                                </Button.Root>
-                              </div>
-                            {/snippet}
-                          </ColorPicker.Root>
-                        {/key}
-                      </div>
-                    </section>
-                    <div class="space-y-2">
-                      <div class="flex justify-between gap-2 text-sm">
-                        <span class="font-medium">{m.theme_radius()}</span>
-                        <span class="text-muted-foreground tabular-nums">
-                          {theme.customSettings.radius ?? 0.45} rem
-                        </span>
-                      </div>
-                      <Slider.Root
-                        type="single"
-                        min={0}
-                        max={1.5}
-                        step={0.05}
-                        thumbLabel={m.theme_radius()}
-                        bind:value={
-                          () => theme.customSettings.radius ?? 0.45,
-                          (radius) => theme.setCustomSettings({ radius })
-                        }
-                      />
+                                  {#snippet children(color)}
+                                    <ColorPicker.Gradient />
+                                    <div class="flex items-center gap-2">
+                                      <ColorPicker.Preview />
+                                      <div class="grid flex-1 gap-2">
+                                        <ColorPicker.ColorSlider />
+                                        <ColorPicker.OpacitySlider />
+                                      </div>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                      <Input.Root
+                                        aria-label={m.xvelte_misty_crane_value()}
+                                        bind:value={color.value}
+                                        onblur={() => color.commitValue()}
+                                      />
+                                      <Button.Root
+                                        variant="ghost"
+                                        size="icon-sm"
+                                        aria-label={m.theme_reset_color()}
+                                        title={m.theme_reset_color()}
+                                        onclick={() =>
+                                          theme.reset({ token, mode: theme.resolvedMode })}
+                                      >
+                                        <ResetIcon aria-hidden="true" />
+                                      </Button.Root>
+                                    </div>
+                                  {/snippet}
+                                </ColorPicker.Root>
+                              {/key}
+                            </ScrollArea.Viewport>
+                            <ScrollArea.ScrollbarHorizontal />
+                          </ScrollArea.Root>
+                        </section>
+                        <div class="space-y-2">
+                          <div class="flex justify-between gap-2 text-sm">
+                            <span class="font-medium">{m.theme_radius()}</span>
+                            <span class="text-muted-foreground tabular-nums">
+                              {theme.customSettings.radius ?? 0.45} rem
+                            </span>
+                          </div>
+                          <Slider.Root
+                            type="single"
+                            min={0}
+                            max={1.5}
+                            step={0.05}
+                            thumbLabel={m.theme_radius()}
+                            bind:value={
+                              () => theme.customSettings.radius ?? 0.45,
+                              (radius) => theme.setCustomSettings({ radius })
+                            }
+                          />
+                        </div>
+                        <div class="space-y-2">
+                          <div class="flex justify-between gap-2 text-sm">
+                            <span class="font-medium">{m.theme_scale()}</span>
+                            <span class="text-muted-foreground tabular-nums">
+                              {theme.customSettings.interfaceScale ?? 100}%
+                            </span>
+                          </div>
+                          <Slider.Root
+                            type="single"
+                            min={50}
+                            max={200}
+                            step={5}
+                            thumbLabel={m.theme_scale()}
+                            bind:value={
+                              () => theme.customSettings.interfaceScale ?? 100,
+                              (interfaceScale) => theme.setCustomSettings({ interfaceScale })
+                            }
+                          />
+                        </div>
+                        <Button.Root variant="outline" size="sm" onclick={resetCustomTheme}>
+                          <ResetIcon data-icon="inline-start" aria-hidden="true" />
+                          {m.theme_reset_all()}
+                        </Button.Root>
+                      {/if}
                     </div>
-                    <div class="space-y-2">
-                      <div class="flex justify-between gap-2 text-sm">
-                        <span class="font-medium">{m.theme_scale()}</span>
-                        <span class="text-muted-foreground tabular-nums">
-                          {theme.customSettings.interfaceScale ?? 100}%
-                        </span>
-                      </div>
-                      <Slider.Root
-                        type="single"
-                        min={50}
-                        max={200}
-                        step={5}
-                        thumbLabel={m.theme_scale()}
-                        bind:value={
-                          () => theme.customSettings.interfaceScale ?? 100,
-                          (interfaceScale) => theme.setCustomSettings({ interfaceScale })
-                        }
-                      />
-                    </div>
-                    <Button.Root variant="outline" size="sm" onclick={resetCustomTheme}>
-                      <ResetIcon data-icon="inline-start" aria-hidden="true" />
-                      {m.theme_reset_all()}
-                    </Button.Root>
-                  {/if}
-                </div>
+                  </ScrollArea.Viewport>
+                  <ScrollArea.ScrollbarVertical />
+                </ScrollArea.Root>
               </Sheet.Content>
             </Sheet.Root>
           </nav>
