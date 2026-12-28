@@ -4,3 +4,5 @@ build/
 .env
 .env.*
 !.env.example
+src/lib/paraglide/
+project.inlang/cache/

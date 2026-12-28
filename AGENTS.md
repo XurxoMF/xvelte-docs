@@ -3,13 +3,15 @@
 ## Application
 
 - This is the SvelteKit documentation site for Xvelte, Xvelte Tauri and Tauri Plugin Xvelte. Keep the site on web SSR with the Node adapter and install dependencies from the npm registry using Bun and the committed lockfile.
-- Use the installed package's public `@xurxomf/xvelte` components for the entire site UI. Compose them in routes and layouts with Svelte snippets and semantic HTML. Keep reusable UI in Xvelte itself.
+- Use the installed package's public `@xurxomf/xvelte` components for the entire site UI. When a documentation pattern repeats, compose those primitives into a reusable Svelte component and share it across pages for consistency. Each page owns its content and can arrange those components as needed.
 - Read the [Xvelte skill](.agents/skills/xvelte/SKILL.md) before working on the UI. Verify imports, props and types against the installed package. The site also serves as a visual example of the public API.
 - Cover native integrations with code samples and instructions for running them in a native app. Keep Tauri packages out of the documentation site's runtime dependencies.
 
 ## Routes and navigation
 
+- Use static, filesystem-defined routes throughout the site. Use literal directory names at every route level and give each page or topic its own `+page.svelte`. This applies to every route, including product landing pages, category indexes, API references and guides. Serve these routes with SSR.
 - Give each product a top-level namespace. Use `/xvelte` and `/xvelte-tauri` today. A future product can use the same structure under its own namespace, such as `/xvelte-electron`.
+- Keep shared navigation and product metadata in the shared layout and documentation modules.
 - Use `/<product>/<category>/<topic>` for documentation. Use categories that match what the package exposes, such as `components`, `hooks`, `styles` and `classes`. Give groups such as `file-system` their own level where needed. Keep category names and meanings consistent across products.
 - Use `installation` for setup and `guides` for complete tasks that bring several APIs together. Link from guides to the relevant API pages. Show categories in navigation when they contain content.
 - Give Tauri Plugin Xvelte its own group in the Xvelte Tauri navigation. Keep Rust crate installation, TypeScript bindings and native configuration in the plugin docs, and link there from Xvelte Tauri tutorials that need them.
