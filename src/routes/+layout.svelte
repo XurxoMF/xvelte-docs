@@ -241,7 +241,7 @@
                             <Select.Trigger aria-labelledby="theme-color">
                               {colorOptions.find(({ value }) => value === token)?.label}
                             </Select.Trigger>
-                            <Select.Content>
+                            <Select.Content class="max-h-60">
                               {#each colorOptions as option (option.value)}
                                 <Select.Item value={option.value} label={option.label}>
                                   {option.label}
