@@ -7,6 +7,9 @@ export const xvelteComponents = {
 		{ href: "/xvelte/components/aspect-ratio", name: "Aspect Ratio" },
 		{ href: "/xvelte/components/attachment", name: "Attachment" },
 		{ href: "/xvelte/components/audio-player", name: "Audio Player" },
+		{ href: "/xvelte/components/avatar", name: "Avatar" },
+		{ href: "/xvelte/components/badge", name: "Badge" },
+		{ href: "/xvelte/components/breadcrumb", name: "Breadcrumb" },
 		{ href: "/xvelte/components/button", name: "Button" }
 	]
 } as const;
