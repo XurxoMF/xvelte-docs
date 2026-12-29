@@ -8,6 +8,7 @@
 	import { deLocalizeUrl, localizeHref } from "#lib/paraglide/runtime.js";
 	import { plugin, products } from "#lib/docs/products.js";
 	import { productIcons } from "#lib/docs/presentation.js";
+	import { xvelteComponents } from "#lib/docs/xvelte-components.js";
 
 	const sidebar = Sidebar.getSidebarContext();
 	const pathname = $derived(deLocalizeUrl(page.url).pathname);
@@ -63,7 +64,34 @@
 									</a>
 								{/snippet}
 							</Sidebar.MenuButton>
-							{#if product.id === "xvelte-tauri"}
+							{#if product.id === "xvelte"}
+								<Sidebar.MenuSub>
+									<Sidebar.MenuSubItem>
+										<Sidebar.MenuSubButton
+											href={localizeHref(xvelteComponents.href)}
+											isActive={pathname === xvelteComponents.href}
+											aria-current={pathname === xvelteComponents.href ? "page" : undefined}
+											onclick={closeMobile}
+										>
+											{m.docs_components()}
+										</Sidebar.MenuSubButton>
+										<Sidebar.MenuSub>
+											{#each xvelteComponents.pages as { href, name } (href)}
+												<Sidebar.MenuSubItem>
+													<Sidebar.MenuSubButton
+														href={localizeHref(href)}
+														isActive={pathname === href}
+														aria-current={pathname === href ? "page" : undefined}
+														onclick={closeMobile}
+													>
+														{name}
+													</Sidebar.MenuSubButton>
+												</Sidebar.MenuSubItem>
+											{/each}
+										</Sidebar.MenuSub>
+									</Sidebar.MenuSubItem>
+								</Sidebar.MenuSub>
+							{:else if product.id === "xvelte-tauri"}
 								<Sidebar.MenuSub>
 									<Sidebar.MenuSubItem>
 										<Sidebar.MenuSubButton

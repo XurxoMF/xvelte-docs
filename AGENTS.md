@@ -31,7 +31,10 @@
 
 - Author documentation pages in `+page.svelte` using translated messages. Keep the text short and useful. Follow the example-led documentation structure of shadcn-svelte and use Xvelte's own visual design and components.
 - Start an API page with a title, a one-sentence description and a primary demo with copyable code. Follow with the minimum setup or import details when useful, then a few named examples that cover distinct use cases. End with the public exports and props, including types and defaults where applicable.
-- Put each live example in a nearby `example-<name>.svelte` file. Import the file as a Svelte component for the demo and use the same source file for the copyable code. Keep copied examples usable in another SvelteKit project. Pass translated labels as props with usable defaults where needed.
+- For components that forward native HTML attributes, list the component props in the API table and link to the base element's HTML reference below it.
+- Use Xvelte's Code Block and highlighting hook with the source language for code samples.
+- Keep examples short and focused on the API being demonstrated. Use literals or direct message calls for labels. Add props, types, state and helpers only when they help explain the example.
+- Put each live example in a nearby `example-<name>.svelte` file. Import it as a Svelte component for the demo and use it as the source for the copyable code. Inline the translated text of direct, parameterless message calls in the displayed code so the example can be pasted into another SvelteKit project.
 - Give native examples the prerequisites and context they need to run in a Tauri app. Cover native behavior with source snippets and explain the expected result.
 
 ## Localization
