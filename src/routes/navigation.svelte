@@ -66,7 +66,12 @@
 							{#if product.id === "xvelte-tauri"}
 								<Sidebar.MenuSub>
 									<Sidebar.MenuSubItem>
-										<Sidebar.MenuSubButton href={localizeHref("/xvelte-tauri#plugin")} onclick={closeMobile}>
+										<Sidebar.MenuSubButton
+											href={localizeHref("/xvelte-tauri/plugin")}
+											isActive={pathname === "/xvelte-tauri/plugin" || pathname.startsWith("/xvelte-tauri/plugin/")}
+											aria-current={pathname === "/xvelte-tauri/plugin" ? "page" : undefined}
+											onclick={closeMobile}
+										>
 											<PlugIcon aria-hidden="true" />
 											<span>{plugin.name}</span>
 										</Sidebar.MenuSubButton>

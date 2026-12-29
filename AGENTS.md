@@ -24,7 +24,7 @@
 | `/xvelte/styles/theme` | Theme API |
 | `/xvelte/guides/app-customization` | Walk through customizing an app |
 | `/xvelte-tauri/classes/file-system/file` | File class API |
-| `/xvelte-tauri/installation/plugin` | Install the Rust plugin and TypeScript bindings |
+| `/xvelte-tauri/plugin/installation` | Install the standalone Rust plugin and TypeScript bindings |
 | `/xvelte-tauri/guides/manage-files` | Walk through file management in a Tauri app |
 
 ## Page and example format
