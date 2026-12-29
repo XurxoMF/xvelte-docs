@@ -13,6 +13,9 @@ export const xvelteComponents = {
 		{ href: "/xvelte/components/bubble", name: "Bubble" },
 		{ href: "/xvelte/components/button", name: "Button" },
 		{ href: "/xvelte/components/button-group", name: "Button Group" },
-		{ href: "/xvelte/components/button-hold", name: "Button Hold" }
+		{ href: "/xvelte/components/button-hold", name: "Button Hold" },
+		{ href: "/xvelte/components/calendar", name: "Calendar" },
+		{ href: "/xvelte/components/calendar-range", name: "Calendar Range" },
+		{ href: "/xvelte/components/canvas", name: "Canvas" }
 	]
 } as const;
