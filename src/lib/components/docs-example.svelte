@@ -36,8 +36,9 @@
 	</Tabs.List>
 
 	<Tabs.Content value="preview">
-		<Card.Root>
-			<Card.Content>
+		<Card.Root class="bg-transparent text-foreground">
+			<!-- A footer inside the demo removes the preview Card's bottom padding. -->
+			<Card.Content class="has-data-[slot=card-footer]:pb-4">
 				{@render children()}
 			</Card.Content>
 		</Card.Root>
