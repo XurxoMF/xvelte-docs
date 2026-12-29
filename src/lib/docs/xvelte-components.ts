@@ -10,6 +10,9 @@ export const xvelteComponents = {
 		{ href: "/xvelte/components/avatar", name: "Avatar" },
 		{ href: "/xvelte/components/badge", name: "Badge" },
 		{ href: "/xvelte/components/breadcrumb", name: "Breadcrumb" },
-		{ href: "/xvelte/components/button", name: "Button" }
+		{ href: "/xvelte/components/bubble", name: "Bubble" },
+		{ href: "/xvelte/components/button", name: "Button" },
+		{ href: "/xvelte/components/button-group", name: "Button Group" },
+		{ href: "/xvelte/components/button-hold", name: "Button Hold" }
 	]
 } as const;
