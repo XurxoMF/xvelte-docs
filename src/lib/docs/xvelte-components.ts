@@ -49,6 +49,9 @@ export const xvelteComponents = {
 		{ href: "/xvelte/components/kbd", name: "Kbd" },
 		{ href: "/xvelte/components/knob", name: "Knob" },
 		{ href: "/xvelte/components/label", name: "Label" },
-		{ href: "/xvelte/components/list", name: "List" }
+		{ href: "/xvelte/components/list", name: "List" },
+		{ href: "/xvelte/components/markdown", name: "Markdown" },
+		{ href: "/xvelte/components/marker", name: "Marker" },
+		{ href: "/xvelte/components/menubar", name: "Menubar" }
 	]
 } as const;
