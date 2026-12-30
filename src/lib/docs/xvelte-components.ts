@@ -31,6 +31,9 @@ export const xvelteComponents = {
 		{ href: "/xvelte/components/date-strip", name: "Date Strip" },
 		{ href: "/xvelte/components/dialog", name: "Dialog" },
 		{ href: "/xvelte/components/drawer", name: "Drawer" },
-		{ href: "/xvelte/components/dropdown-menu", name: "Dropdown Menu" }
+		{ href: "/xvelte/components/dropdown-menu", name: "Dropdown Menu" },
+		{ href: "/xvelte/components/empty", name: "Empty" },
+		{ href: "/xvelte/components/field", name: "Field" },
+		{ href: "/xvelte/components/file-drop-zone", name: "File Drop Zone" }
 	]
 } as const;
