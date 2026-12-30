@@ -34,6 +34,7 @@
 - For components that forward native HTML attributes, list the component props in the API table and link to the base element's HTML reference below it.
 - Use Xvelte's Code Block and highlighting hook with the source language for code samples.
 - Keep examples short and focused on the API being demonstrated. Use literals or direct message calls for labels. Add props, types, state and helpers only when they help explain the example.
+- Show each exported component part in at least one example on its API page.
 - Put each live example in a nearby `example-<name>.svelte` file. Import it as a Svelte component for the demo and use it as the source for the copyable code. Inline the translated text of direct, parameterless message calls in the displayed code so the example can be pasted into another SvelteKit project.
 - Give native examples the prerequisites and context they need to run in a Tauri app. Cover native behavior with source snippets and explain the expected result.
 
