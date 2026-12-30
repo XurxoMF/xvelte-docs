@@ -25,6 +25,9 @@ export const xvelteComponents = {
 		{ href: "/xvelte/components/collapsible", name: "Collapsible" },
 		{ href: "/xvelte/components/color-picker", name: "Color Picker" },
 		{ href: "/xvelte/components/combobox", name: "Combobox" },
-		{ href: "/xvelte/components/command", name: "Command" }
+		{ href: "/xvelte/components/command", name: "Command" },
+		{ href: "/xvelte/components/compare-slider", name: "Compare Slider" },
+		{ href: "/xvelte/components/context-menu", name: "Context Menu" },
+		{ href: "/xvelte/components/date-strip", name: "Date Strip" }
 	]
 } as const;
