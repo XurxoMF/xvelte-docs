@@ -28,6 +28,9 @@ export const xvelteComponents = {
 		{ href: "/xvelte/components/command", name: "Command" },
 		{ href: "/xvelte/components/compare-slider", name: "Compare Slider" },
 		{ href: "/xvelte/components/context-menu", name: "Context Menu" },
-		{ href: "/xvelte/components/date-strip", name: "Date Strip" }
+		{ href: "/xvelte/components/date-strip", name: "Date Strip" },
+		{ href: "/xvelte/components/dialog", name: "Dialog" },
+		{ href: "/xvelte/components/drawer", name: "Drawer" },
+		{ href: "/xvelte/components/dropdown-menu", name: "Dropdown Menu" }
 	]
 } as const;
