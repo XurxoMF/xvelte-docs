@@ -40,6 +40,9 @@ export const xvelteComponents = {
 		{ href: "/xvelte/components/horizontal-scroll", name: "Horizontal Scroll" },
 		{ href: "/xvelte/components/hover-card", name: "Hover Card" },
 		{ href: "/xvelte/components/input", name: "Input" },
-		{ href: "/xvelte/components/input-group", name: "Input Group" }
+		{ href: "/xvelte/components/input-group", name: "Input Group" },
+		{ href: "/xvelte/components/input-ipv4", name: "Input IPv4" },
+		{ href: "/xvelte/components/input-ipv6", name: "Input IPv6" },
+		{ href: "/xvelte/components/input-otp", name: "Input OTP" }
 	]
 } as const;
