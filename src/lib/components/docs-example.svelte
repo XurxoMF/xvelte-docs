@@ -5,11 +5,12 @@
 	import { m } from "#lib/paraglide/messages.js";
 	import DocsCodeBlock from "./docs-code-block.svelte";
 
-	let { children, source, filename, language = "svelte" }: {
+	let { children, source, filename, language = "svelte", allowOverflow = false }: {
 		children: Snippet;
 		source: string;
 		filename?: string;
 		language?: string;
+		allowOverflow?: boolean;
 	} = $props();
 
 	const messagesImport = 'import { m } from "#lib/paraglide/messages.js";';
@@ -36,7 +37,7 @@
 	</Tabs.List>
 
 	<Tabs.Content value="preview">
-		<Card.Root class="bg-transparent text-foreground">
+		<Card.Root class={`bg-transparent text-foreground${allowOverflow ? " overflow-visible" : ""}`}>
 			<!-- A footer inside the demo removes the preview Card's bottom padding. -->
 			<Card.Content class="has-data-[slot=card-footer]:pb-4">
 				{@render children()}
