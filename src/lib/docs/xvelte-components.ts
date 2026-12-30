@@ -43,6 +43,9 @@ export const xvelteComponents = {
 		{ href: "/xvelte/components/input-group", name: "Input Group" },
 		{ href: "/xvelte/components/input-ipv4", name: "Input IPv4" },
 		{ href: "/xvelte/components/input-ipv6", name: "Input IPv6" },
-		{ href: "/xvelte/components/input-otp", name: "Input OTP" }
+		{ href: "/xvelte/components/input-otp", name: "Input OTP" },
+		{ href: "/xvelte/components/input-phone", name: "Input Phone" },
+		{ href: "/xvelte/components/item", name: "Item" },
+		{ href: "/xvelte/components/kbd", name: "Kbd" }
 	]
 } as const;
