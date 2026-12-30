@@ -34,6 +34,9 @@ export const xvelteComponents = {
 		{ href: "/xvelte/components/dropdown-menu", name: "Dropdown Menu" },
 		{ href: "/xvelte/components/empty", name: "Empty" },
 		{ href: "/xvelte/components/field", name: "Field" },
-		{ href: "/xvelte/components/file-drop-zone", name: "File Drop Zone" }
+		{ href: "/xvelte/components/file-drop-zone", name: "File Drop Zone" },
+		{ href: "/xvelte/components/floating-menu", name: "Floating Menu" },
+		{ href: "/xvelte/components/footnote", name: "Footnote" },
+		{ href: "/xvelte/components/horizontal-scroll", name: "Horizontal Scroll" }
 	]
 } as const;
