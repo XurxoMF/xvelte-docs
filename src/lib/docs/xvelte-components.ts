@@ -58,6 +58,9 @@ export const xvelteComponents = {
 		{ href: "/xvelte/components/navigation-menu", name: "Navigation Menu" },
 		{ href: "/xvelte/components/pagination", name: "Pagination" },
 		{ href: "/xvelte/components/point-picker", name: "Point Picker" },
-		{ href: "/xvelte/components/popover", name: "Popover" }
+		{ href: "/xvelte/components/popover", name: "Popover" },
+		{ href: "/xvelte/components/progress", name: "Progress" },
+		{ href: "/xvelte/components/qr-code", name: "QR Code" },
+		{ href: "/xvelte/components/questionnaire", name: "Questionnaire" }
 	]
 } as const;
