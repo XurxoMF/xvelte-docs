@@ -84,8 +84,8 @@
 				native={buttonAttributes}
 				rows={[
 					{ name: "openOnHover", type: "boolean", fallback: "false", description: m.popover_prop_hover() },
-					{ name: "openDelay", type: "number", fallback: "700", description: m.hover_card_prop_open_delay() },
-					{ name: "closeDelay", type: "number", fallback: "300", description: m.hover_card_prop_close_delay() },
+					{ name: "openDelay", type: "number", fallback: "700", description: m.popover_prop_open_delay() },
+					{ name: "closeDelay", type: "number", fallback: "300", description: m.popover_prop_close_delay() },
 					{ name: "children", type: "Snippet", fallback: "undefined", description: m.docs_children() },
 					{ name: "child", type: 'TriggerProps["child"]', fallback: "undefined", description: m.docs_child() },
 					{ name: "ref", type: "HTMLElement | null", fallback: "null", description: m.docs_ref_button() },
