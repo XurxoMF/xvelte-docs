@@ -64,6 +64,9 @@ export const xvelteComponents = {
 		{ href: "/xvelte/components/questionnaire", name: "Questionnaire" },
 		{ href: "/xvelte/components/radio-group", name: "Radio Group" },
 		{ href: "/xvelte/components/resizable", name: "Resizable" },
-		{ href: "/xvelte/components/scroll-area", name: "Scroll Area" }
+		{ href: "/xvelte/components/scroll-area", name: "Scroll Area" },
+		{ href: "/xvelte/components/select", name: "Select" },
+		{ href: "/xvelte/components/separator", name: "Separator" },
+		{ href: "/xvelte/components/sheet", name: "Sheet" }
 	]
 } as const;
