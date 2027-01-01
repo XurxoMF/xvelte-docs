@@ -8,6 +8,7 @@
 	import { deLocalizeUrl, localizeHref } from "#lib/paraglide/runtime.js";
 	import { plugin, products } from "#lib/docs/products.js";
 	import { productIcons } from "#lib/docs/presentation.js";
+	import { xvelteAttachments } from "#lib/docs/xvelte-attachments.js";
 	import { xvelteComponents } from "#lib/docs/xvelte-components.js";
 
 	const sidebar = Sidebar.getSidebarContext();
@@ -66,30 +67,35 @@
 							</Sidebar.MenuButton>
 							{#if product.id === "xvelte"}
 								<Sidebar.MenuSub>
-									<Sidebar.MenuSubItem>
-										<Sidebar.MenuSubButton
-											href={localizeHref(xvelteComponents.href)}
-											isActive={pathname === xvelteComponents.href}
-											aria-current={pathname === xvelteComponents.href ? "page" : undefined}
-											onclick={closeMobile}
-										>
-											{m.docs_components()}
-										</Sidebar.MenuSubButton>
-										<Sidebar.MenuSub>
-											{#each xvelteComponents.pages as { href, name } (href)}
-												<Sidebar.MenuSubItem>
-													<Sidebar.MenuSubButton
-														href={localizeHref(href)}
-														isActive={pathname === href}
-														aria-current={pathname === href ? "page" : undefined}
-														onclick={closeMobile}
-													>
-														{name}
-													</Sidebar.MenuSubButton>
-												</Sidebar.MenuSubItem>
-											{/each}
-										</Sidebar.MenuSub>
-									</Sidebar.MenuSubItem>
+									{#each [
+										{ ...xvelteComponents, title: m.docs_components() },
+										{ ...xvelteAttachments, title: m.docs_attachments() }
+									] as category (category.href)}
+										<Sidebar.MenuSubItem>
+											<Sidebar.MenuSubButton
+												href={localizeHref(category.href)}
+												isActive={pathname === category.href}
+												aria-current={pathname === category.href ? "page" : undefined}
+												onclick={closeMobile}
+											>
+												{category.title}
+											</Sidebar.MenuSubButton>
+											<Sidebar.MenuSub>
+												{#each category.pages as { href, name } (href)}
+													<Sidebar.MenuSubItem>
+														<Sidebar.MenuSubButton
+															href={localizeHref(href)}
+															isActive={pathname === href}
+															aria-current={pathname === href ? "page" : undefined}
+															onclick={closeMobile}
+														>
+															{name}
+														</Sidebar.MenuSubButton>
+													</Sidebar.MenuSubItem>
+												{/each}
+											</Sidebar.MenuSub>
+										</Sidebar.MenuSubItem>
+									{/each}
 								</Sidebar.MenuSub>
 							{:else if product.id === "xvelte-tauri"}
 								<Sidebar.MenuSub>
