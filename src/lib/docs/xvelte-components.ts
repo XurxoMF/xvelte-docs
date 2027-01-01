@@ -85,6 +85,9 @@ export const xvelteComponents = {
 		{ href: "/xvelte/components/timeline", name: "Timeline" },
 		{ href: "/xvelte/components/toggle", name: "Toggle" },
 		{ href: "/xvelte/components/toggle-group", name: "Toggle Group" },
-		{ href: "/xvelte/components/tooltip", name: "Tooltip" }
+		{ href: "/xvelte/components/tooltip", name: "Tooltip" },
+		{ href: "/xvelte/components/trace", name: "Trace" },
+		{ href: "/xvelte/components/tree-view", name: "Tree View" },
+		{ href: "/xvelte/components/typography", name: "Typography" }
 	]
 } as const;
