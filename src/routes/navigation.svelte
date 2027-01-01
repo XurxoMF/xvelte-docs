@@ -8,8 +8,10 @@
 	import { deLocalizeUrl, localizeHref } from "#lib/paraglide/runtime.js";
 	import { plugin, products } from "#lib/docs/products.js";
 	import { productIcons } from "#lib/docs/presentation.js";
+	import { tauriHooks, xvelteHooks } from "#lib/docs/hooks.js";
 	import { xvelteAttachments } from "#lib/docs/xvelte-attachments.js";
 	import { xvelteComponents } from "#lib/docs/xvelte-components.js";
+	import { xvelteLocalization } from "#lib/docs/xvelte-localization.js";
 
 	const sidebar = Sidebar.getSidebarContext();
 	const pathname = $derived(deLocalizeUrl(page.url).pathname);
@@ -56,6 +58,14 @@
 						{const Icon = $derived(productIcons[product.id])}
 						{const href = $derived(`/${product.id}`)}
 						{const active = $derived(pathname === href || pathname.startsWith(href + "/"))}
+						{const categories = $derived(product.id === "xvelte"
+							? [
+								{ ...xvelteComponents, title: m.docs_components() },
+								{ ...xvelteAttachments, title: m.docs_attachments() },
+								{ ...xvelteHooks, title: m.docs_hooks() },
+								{ ...xvelteLocalization, title: m.docs_localization_api() }
+							]
+							: [{ ...tauriHooks, title: m.docs_hooks() }])}
 						<Sidebar.MenuItem>
 							<Sidebar.MenuButton class="h-9 px-2.5" isActive={active} tooltipContent={product.name}>
 								{#snippet child({ props })}
@@ -65,53 +75,47 @@
 									</a>
 								{/snippet}
 							</Sidebar.MenuButton>
-							{#if product.id === "xvelte"}
-								<Sidebar.MenuSub>
-									{#each [
-										{ ...xvelteComponents, title: m.docs_components() },
-										{ ...xvelteAttachments, title: m.docs_attachments() }
-									] as category (category.href)}
-										<Sidebar.MenuSubItem>
-											<Sidebar.MenuSubButton
-												href={localizeHref(category.href)}
-												isActive={pathname === category.href}
-												aria-current={pathname === category.href ? "page" : undefined}
-												onclick={closeMobile}
-											>
-												{category.title}
-											</Sidebar.MenuSubButton>
-											<Sidebar.MenuSub>
-												{#each category.pages as { href, name } (href)}
-													<Sidebar.MenuSubItem>
-														<Sidebar.MenuSubButton
-															href={localizeHref(href)}
-															isActive={pathname === href}
-															aria-current={pathname === href ? "page" : undefined}
-															onclick={closeMobile}
-														>
-															{name}
-														</Sidebar.MenuSubButton>
-													</Sidebar.MenuSubItem>
-												{/each}
-											</Sidebar.MenuSub>
-										</Sidebar.MenuSubItem>
-									{/each}
-								</Sidebar.MenuSub>
-							{:else if product.id === "xvelte-tauri"}
-								<Sidebar.MenuSub>
+							<Sidebar.MenuSub>
+								{#each categories as category (category.href)}
 									<Sidebar.MenuSubItem>
 										<Sidebar.MenuSubButton
-											href={localizeHref("/xvelte-tauri/plugin")}
-											isActive={pathname === "/xvelte-tauri/plugin" || pathname.startsWith("/xvelte-tauri/plugin/")}
-											aria-current={pathname === "/xvelte-tauri/plugin" ? "page" : undefined}
+											href={localizeHref(category.href)}
+											isActive={pathname === category.href}
+											aria-current={pathname === category.href ? "page" : undefined}
 											onclick={closeMobile}
 										>
-											<PlugIcon aria-hidden="true" />
-											<span>{plugin.name}</span>
+											{category.title}
 										</Sidebar.MenuSubButton>
+										<Sidebar.MenuSub>
+											{#each category.pages as { href, name } (href)}
+												<Sidebar.MenuSubItem>
+													<Sidebar.MenuSubButton
+														href={localizeHref(href)}
+														isActive={pathname === href}
+														aria-current={pathname === href ? "page" : undefined}
+														onclick={closeMobile}
+													>
+														{name}
+													</Sidebar.MenuSubButton>
+												</Sidebar.MenuSubItem>
+											{/each}
+										</Sidebar.MenuSub>
 									</Sidebar.MenuSubItem>
-								</Sidebar.MenuSub>
-							{/if}
+								{/each}
+								{#if product.id === "xvelte-tauri"}
+									<Sidebar.MenuSubItem>
+											<Sidebar.MenuSubButton
+												href={localizeHref("/xvelte-tauri/plugin")}
+												isActive={pathname === "/xvelte-tauri/plugin" || pathname.startsWith("/xvelte-tauri/plugin/")}
+												aria-current={pathname === "/xvelte-tauri/plugin" ? "page" : undefined}
+												onclick={closeMobile}
+											>
+												<PlugIcon aria-hidden="true" />
+												<span>{plugin.name}</span>
+											</Sidebar.MenuSubButton>
+										</Sidebar.MenuSubItem>
+								{/if}
+							</Sidebar.MenuSub>
 						</Sidebar.MenuItem>
 					{/each}
 				</Sidebar.Menu>
